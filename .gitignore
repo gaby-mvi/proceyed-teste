@@ -1,0 +1,13 @@
+# backup local
+*.zip
+
+# cache gerado pelo Vite
+.vite/
+
+node_modules/
+dist/
+.env
+.DS_Store
+
+# export do Stitch (só para gerar as imagens)
+prototipo-stitch/

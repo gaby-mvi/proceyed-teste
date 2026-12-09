@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "nome": "X-Rosa",
+    "descricao": "Pão brioche tostado na chapa, hambúrguer de 160g, queijo prato derretido, alface crocante e maionese da casa.",
+    "preco": 32.9,
+    "categoria": "Lanches",
+    "imagem": "img/x-rosa.jpeg",
+    "disponivel": true,
+    "estoque": 30
+  },
+  {
+    "id": 2,
+    "nome": "X-Bacon Crocante",
+    "descricao": "Hambúrguer suculento na chapa, tiras de bacon defumado bem sequinhas, cheddar cremoso e cebola caramelizada.",
+    "preco": 36.5,
+    "categoria": "Lanches",
+    "imagem": "img/x-bacon-crocante.jpeg",
+    "disponivel": true,
+    "estoque": 25
+  },
+  {
+    "id": 3,
+    "nome": "Burger Veggie",
+    "descricao": "Disco caseiro de grão-de-bico e ervas frescas, tomate maduro, folhas verdes e molho de iogurte.",
+    "preco": 34.0,
+    "categoria": "Lanches",
+    "imagem": "img/burger-veggie.jpeg",
+    "disponivel": true,
+    "estoque": 20
+  },
+  {
+    "id": 4,
+    "nome": "Parmegiana de Frango",
+    "descricao": "Filé de frango empanado coberto com molho de tomate caseiro e muçarela gratinada, arroz soltinho e fritas.",
+    "preco": 42.0,
+    "categoria": "Pratos",
+    "imagem": "img/parmegiana-de-frango.jpeg",
+    "disponivel": true,
+    "estoque": 18
+  },
+  {
+    "id": 5,
+    "nome": "Feijoada da Casa",
+    "descricao": "Feijão preto cozido devagar com carnes selecionadas, arroz branco, couve refogada, farofa torrada e laranja.",
+    "preco": 46.9,
+    "categoria": "Pratos",
+    "imagem": "img/feijoada.jpeg",
+    "disponivel": true,
+    "estoque": 15
+  },
+  {
+    "id": 6,
+    "nome": "Salmão Grelhado",
+    "descricao": "Posta grelhada na manteiga de ervas, acompanhada de arroz branco e legumes da estação salteados.",
+    "preco": 58.0,
+    "categoria": "Pratos",
+    "imagem": "img/salmao-grelhado.jpeg",
+    "disponivel": false,
+    "estoque": 0
+  },
+  {
+    "id": 7,
+    "nome": "Batata Frita",
+    "descricao": "Porção generosa de batatas cortadas à mão, fritas na hora com flor de sal e maionese verde da casa.",
+    "preco": 24.0,
+    "categoria": "Porções",
+    "imagem": "img/batata-frita.jpeg",
+    "disponivel": true,
+    "estoque": 40
+  },
+  {
+    "id": 8,
+    "nome": "Onion Rings",
+    "descricao": "Anéis de cebola empanados e bem crocantes, servidos com molho barbecue artesanal.",
+    "preco": 26.5,
+    "categoria": "Porções",
+    "imagem": "img/onion-rings.jpeg",
+    "disponivel": true,
+    "estoque": 35
+  },
+  {
+    "id": 9,
+    "nome": "Suco de Laranja",
+    "descricao": "Laranjas frescas espremidas na hora, servido gelado em copo de 400 ml, sem adição de açúcar.",
+    "preco": 10.0,
+    "categoria": "Bebidas",
+    "imagem": "img/suco-de-laranja.jpeg",
+    "disponivel": true,
+    "estoque": 50
+  },
+  {
+    "id": 10,
+    "nome": "Refrigerante Lata",
+    "descricao": "Refrigerante lata, vários sabores.",
+    "preco": 12.0,
+    "categoria": "Bebidas",
+    "imagem": "img/refri-lata.jpeg",
+    "disponivel": true,
+    "estoque": 45
+  },
+  {
+    "id": 11,
+    "nome": "Pudim de Leite",
+    "descricao": "Receita tradicional de leite condensado cozida em banho-maria, com calda de caramelo âmbar.",
+    "preco": 14.0,
+    "categoria": "Sobremesas",
+    "imagem": "img/pudim.jpeg",
+    "disponivel": true,
+    "estoque": 22
+  },
+  {
+    "id": 12,
+    "nome": "Brownie com Sorvete",
+    "descricao": "Brownie de chocolate meio amargo servido quente com uma bola de sorvete de creme.",
+    "preco": 18.0,
+    "categoria": "Sobremesas",
+    "imagem": "img/brownie.jpeg",
+    "disponivel": true,
+    "estoque": 16
+  }
+]

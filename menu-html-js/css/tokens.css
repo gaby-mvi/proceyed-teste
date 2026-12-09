@@ -1,0 +1,117 @@
+/* =========================================================
+   Rosa dos Ventos — design tokens
+   Fonte: export do design (Stitch). Paleta em tons de azul,
+   com o azul vivo reservado à ação principal.
+   Tudo que é cor, espaço, raio, fonte e tempo mora aqui;
+   os componentes só usam var(--...).
+   ========================================================= */
+
+:root {
+  /* ---------- Cores ---------- */
+  --color-surface: #f3f5f8;          /* fundo da página */
+  --color-surface-card: #ffffff;     /* cards, inputs, painéis */
+  --color-on-surface: #15223a;       /* texto principal */
+  --color-on-surface-muted: #51607a; /* texto secundário */
+  --color-outline: #d8dee8;          /* bordas */
+
+  --color-primary: #1d4d8f;          /* navegação, links, textos de destaque */
+  --color-on-primary: #ffffff;
+  --color-primary-hover: #123662;
+  --color-primary-soft: #e4ecf7;     /* fundo de chips, hover, placeholders de imagem */
+  --color-on-primary-soft: #15223a;
+
+  --color-accent: #2b6fe0;           /* ação principal: "Adicionar ao carrinho" */
+  --color-on-accent: #ffffff;
+  --color-accent-hover: #1b52b3;
+
+  --color-success: #1b7a3d;
+  --color-on-success: #ffffff;
+  --color-error: #b3261e;
+  --color-on-error: #ffffff;
+
+  --color-focus-ring: #15223a;
+
+  /* Miolo da rosa dos ventos no logo: no azul vivo da marca. */
+  --color-logo-dot: #2b6fe0;
+
+  /* ---------- Espaçamento ---------- */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  /* ---------- Raios ---------- */
+  /* Cantos de 6px em tudo: painéis e controles (botão, input, chip, stepper). */
+  --radius-sm: 6px;
+  --radius-md: 6px;
+
+  /* ---------- Tipografia ---------- */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --text-display-lg: 600 36px/42px var(--font-display);
+  --text-display-lg-mobile: 600 28px/34px var(--font-display);
+  --text-headline-lg: 600 28px/34px var(--font-display);
+  --text-headline-md: 600 20px/26px var(--font-display);
+  --text-body-lg: 400 16px/24px var(--font-body);
+  --text-body-md: 400 15px/22px var(--font-body);
+  --text-label-lg: 600 16px/20px var(--font-body);
+  --text-label-md: 600 15px/20px var(--font-body);
+  --text-label-sm: 600 13px/18px var(--font-body);
+  --text-caption: 400 13px/18px var(--font-body);
+
+  /* ---------- Movimento (discreto) ---------- */
+  --duration-state-change: 100ms;
+  --duration-surface-enter: 220ms;
+  --duration-surface-exit: 150ms;
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+
+  /* ---------- Acessibilidade ---------- */
+  --touch-target: 44px; /* alvo mínimo de toque */
+  --focus-shadow: 0 0 0 2px var(--color-surface-card), 0 0 0 5px var(--color-focus-ring);
+}
+
+/* Reset mínimo e base */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  font: var(--text-body-lg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Foco visível em tudo que é interativo (teclado) */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: none;
+  box-shadow: var(--focus-shadow);
+}
+
+/* Texto só para leitor de tela */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Números alinhados (preços, quantidades) */
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Respeita quem pede menos animação */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
