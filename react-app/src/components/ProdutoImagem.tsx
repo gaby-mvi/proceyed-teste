@@ -18,5 +18,7 @@ export function ProdutoImagem({ src, nome, width, height }: ProdutoImagemProps) 
       </div>
     );
   }
-  return <img src={src} alt={nome} loading="lazy" width={width} height={height} onError={() => setFalhou(true)} />;
+  // "/img/x.jpeg" precisa do prefixo do site quando ele não está na raiz (GitHub Pages)
+  const endereco = src.startsWith('/') ? `${import.meta.env.BASE_URL}${src.slice(1)}` : src;
+  return <img src={endereco} alt={nome} loading="lazy" width={width} height={height} onError={() => setFalhou(true)} />;
 }
