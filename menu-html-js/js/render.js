@@ -80,10 +80,10 @@ function criarCard(produto, onAdicionar) {
   );
 }
 
-export function criarGrade(produtos, onAdicionar) {
+export function criarGrade(produtos, onAdicionar, animar = false) {
   return [
     el('h2', { classe: 'sr-only' }, 'Pratos do cardápio'),
-    el('ul', { classe: 'grid' }, produtos.map((p) => criarCard(p, onAdicionar))),
+    el('ul', { classe: animar ? 'grid grid--entrada' : 'grid' }, produtos.map((p) => criarCard(p, onAdicionar))),
   ];
 }
 

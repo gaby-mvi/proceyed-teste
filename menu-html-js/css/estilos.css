@@ -244,3 +244,57 @@ html.sem-rolagem { overflow: hidden; } /* carrinho aberto: a página de trás n�
 @media (min-width: 1100px) {
   .grid { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* ---------- V3: desktop, busca e filtros na mesma linha ---------- */
+@media (min-width: 1100px) {
+  .page { padding-top: var(--space-lg); gap: var(--space-lg); }
+  .filters { flex-direction: row; align-items: center; }
+  .search { flex: 1 1 320px; }
+  .chips { min-width: 0; padding-bottom: 0; }
+  .card__media { aspect-ratio: 3 / 2; }
+}
+
+/* ---------- V2: card compacto no celular (foto ao lado) ----------
+   Só abaixo de 768px (uma coluna). Mesmo HTML: muda apenas a direção do flex. */
+@media (max-width: 767.98px) {
+  .card { flex-direction: row; }
+  .card__media { width: clamp(104px, 32vw, 220px); flex-shrink: 0; aspect-ratio: auto; }
+  /* a foto preenche a altura do texto, sem ditar a altura do card */
+  .card__media img, .card__media > .img-placeholder { position: absolute; inset: 0; }
+  .card__body { min-width: 0; padding: var(--space-md) 12px; }
+  .card__footer { flex-wrap: wrap; }
+  .card__footer .btn { margin-left: auto; padding-inline: 12px; }
+  .badge { top: var(--space-xs); left: var(--space-xs); padding: 2px 6px; }
+  .badge .icon { display: none; }
+  .skeleton .card__media { min-height: 152px; }
+}
+
+/* ---------- V5: identidade ---------- */
+/* Rosa dos ventos como marca-d'água nos estados vazio e erro (decorativa, via máscara) */
+.state { position: relative; overflow: hidden; }
+.state::after {
+  content: ""; position: absolute; top: -48px; right: -48px; width: 176px; height: 176px;
+  background: var(--color-primary); opacity: 0.12; pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='1'%3E%3Cpath d='M18.2 3.1C18.5 8.6 19.6 14.2 18.1 17.9C16.7 14.1 17.5 8.4 18.2 3.1ZM18.1 32.8C17.6 27.3 16.8 21.8 18.1 17.9C19.5 21.9 18.9 27.2 18.1 32.8ZM3.2 18.1C8.8 17.6 14.1 16.8 18.1 17.9C14.2 19.4 8.7 18.8 3.2 18.1ZM32.7 17.8C27.2 18.4 21.8 19.1 18.1 17.9C21.9 16.5 27.3 17.2 32.7 17.8ZM9.4 9.5L15.1 15.2M26.5 9.3L20.8 15.1M9.6 26.6L15.2 20.9M26.7 26.4L20.9 20.8'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='1'%3E%3Cpath d='M18.2 3.1C18.5 8.6 19.6 14.2 18.1 17.9C16.7 14.1 17.5 8.4 18.2 3.1ZM18.1 32.8C17.6 27.3 16.8 21.8 18.1 17.9C19.5 21.9 18.9 27.2 18.1 32.8ZM3.2 18.1C8.8 17.6 14.1 16.8 18.1 17.9C14.2 19.4 8.7 18.8 3.2 18.1ZM32.7 17.8C27.2 18.4 21.8 19.1 18.1 17.9C21.9 16.5 27.3 17.2 32.7 17.8ZM9.4 9.5L15.1 15.2M26.5 9.3L20.8 15.1M9.6 26.6L15.2 20.9M26.7 26.4L20.9 20.8'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.state--erro::after { background: var(--color-error); }
+
+.cart__total::after { content: ""; order: 1; flex: 1 1 16px; height: 1em; border-bottom: 2px dotted color-mix(in srgb, var(--color-on-surface-muted) 45%, transparent); }
+.cart__total > :last-child { order: 2; }
+
+/* ---------- Animações ---------- só para quem não pede menos movimento */
+@media (prefers-reduced-motion: no-preference) {
+  /* A1: só na primeira vez que o cardápio aparece (a busca redesenha a grade a cada letra) */
+  .grid--entrada > li { animation: entrar 280ms var(--ease-surface-enter) backwards; }
+  .grid--entrada > li:nth-child(2) { animation-delay: 40ms; }
+  .grid--entrada > li:nth-child(3) { animation-delay: 80ms; }
+  .grid--entrada > li:nth-child(4) { animation-delay: 120ms; }
+  .grid--entrada > li:nth-child(5) { animation-delay: 160ms; }
+  .grid--entrada > li:nth-child(n + 6) { animation-delay: 200ms; }
+  /* A2 */
+  .pulso { display: inline-block; animation: pulso 320ms var(--ease-surface-enter); }
+  .barra { animation: slide-up var(--duration-surface-enter) var(--ease-surface-enter); }
+}
+@keyframes entrar { from { opacity: 0; transform: translateY(10px); } }
+@keyframes pulso { 40% { transform: scale(1.18); } }

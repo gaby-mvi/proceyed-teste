@@ -13,7 +13,7 @@ export function CartBar() {
   return (
     <div className="cartbar">
       <Link to="/carrinho" state={ABERTO_DO_CARDAPIO} className="btn btn--primary cartbar__link">
-        <span className="tabular">
+        <span key={totalItens} className="tabular pulso">
           {totalItens} {totalItens === 1 ? 'item' : 'itens'} · {formatarMoeda(total)}
         </span>
         <span className="cartbar__go">

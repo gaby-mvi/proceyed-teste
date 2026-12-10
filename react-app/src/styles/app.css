@@ -307,6 +307,8 @@ textarea.input { resize: vertical; min-height: 88px; }
 /* ---------- Modal (detalhe e carrinho) ---------- */
 .modal { position: fixed; inset: 0; z-index: 50; display: flex; }
 .modal__scrim { position: absolute; inset: 0; background: rgb(20 32 46 / 0.55); animation: fade-in var(--duration-surface-enter) var(--ease-surface-enter); }
+/* V1: o painel recebe foco só para o leitor de tela anunciar o diálogo; o anel fica nos controles. */
+.modal__panel:focus-visible { box-shadow: none; }
 .modal__panel {
   position: relative; display: flex; flex-direction: column; overflow: hidden;
   background: var(--color-surface-card); outline: none;
@@ -599,6 +601,86 @@ textarea.input { resize: vertical; min-height: 88px; }
 /* Textos/blocos que mudam entre celular+tablet e desktop */
 @media (max-width: 1099.98px) { .only-desktop { display: none !important; } }
 @media (min-width: 1100px) { .only-mobile { display: none !important; } }
+
+/* ---------- V3: desktop, busca e filtros na mesma linha ---------- */
+@media (min-width: 1100px) {
+  .page:has(> .filters) { padding-top: var(--space-lg); gap: var(--space-lg); }
+  .filters { flex-direction: row; align-items: center; }
+  .search { flex: 1 1 320px; }
+  .chips { min-width: 0; padding-bottom: 0; }
+  .card__media { aspect-ratio: 3 / 2; }
+}
+
+/* ---------- V2: card compacto no celular (foto ao lado) ----------
+   Só abaixo de 768px (uma coluna). Mesmo HTML: muda apenas a direção do flex. */
+@media (max-width: 767.98px) {
+  .card { flex-direction: row; }
+  .card__media { width: clamp(104px, 32vw, 220px); flex-shrink: 0; aspect-ratio: auto; }
+  /* a foto preenche a altura do texto, sem ditar a altura do card */
+  .card__media img, .card__media > .img-placeholder { position: absolute; inset: 0; }
+  .card__body { min-width: 0; padding: var(--space-md) 12px; }
+  .card__footer { flex-wrap: wrap; }
+  .card__footer .btn { margin-left: auto; padding-inline: 12px; }
+  .badge { top: var(--space-xs); left: var(--space-xs); padding: 2px 6px; }
+  .badge .icon { display: none; }
+  .skeleton .card__media { min-height: 152px; }
+}
+
+/* ---------- V4: botão do detalhe em telas estreitas ---------- */
+@media (max-width: 479.98px) {
+  .detail__footer { gap: var(--space-sm); }
+  /* nome em cima, preço embaixo: duas linhas de propósito, sem quebrar a frase */
+  .detail__cta { flex-direction: column; justify-content: center; gap: 0; padding-inline: var(--space-sm); line-height: 18px; }
+}
+@media (max-width: 359.98px) {
+  .detail__footer { flex-wrap: wrap; justify-content: center; }
+  .detail__cta { flex-basis: 100%; }
+}
+
+/* ---------- V5: identidade ---------- */
+/* Rosa dos ventos como marca-d'água nos estados vazio e erro (decorativa, via máscara) */
+.state { position: relative; overflow: hidden; }
+.state::after {
+  content: ""; position: absolute; top: -48px; right: -48px; width: 176px; height: 176px;
+  background: var(--color-primary); opacity: 0.12; pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='1'%3E%3Cpath d='M18.2 3.1C18.5 8.6 19.6 14.2 18.1 17.9C16.7 14.1 17.5 8.4 18.2 3.1ZM18.1 32.8C17.6 27.3 16.8 21.8 18.1 17.9C19.5 21.9 18.9 27.2 18.1 32.8ZM3.2 18.1C8.8 17.6 14.1 16.8 18.1 17.9C14.2 19.4 8.7 18.8 3.2 18.1ZM32.7 17.8C27.2 18.4 21.8 19.1 18.1 17.9C21.9 16.5 27.3 17.2 32.7 17.8ZM9.4 9.5L15.1 15.2M26.5 9.3L20.8 15.1M9.6 26.6L15.2 20.9M26.7 26.4L20.9 20.8'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='1'%3E%3Cpath d='M18.2 3.1C18.5 8.6 19.6 14.2 18.1 17.9C16.7 14.1 17.5 8.4 18.2 3.1ZM18.1 32.8C17.6 27.3 16.8 21.8 18.1 17.9C19.5 21.9 18.9 27.2 18.1 32.8ZM3.2 18.1C8.8 17.6 14.1 16.8 18.1 17.9C14.2 19.4 8.7 18.8 3.2 18.1ZM32.7 17.8C27.2 18.4 21.8 19.1 18.1 17.9C21.9 16.5 27.3 17.2 32.7 17.8ZM9.4 9.5L15.1 15.2M26.5 9.3L20.8 15.1M9.6 26.6L15.2 20.9M26.7 26.4L20.9 20.8'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.state--erro::after { background: var(--color-error); }
+
+/* Linha pontilhada entre o item e o preço, como em cardápio impresso */
+.linha, .cart__total, .detail__titlerow { gap: var(--space-sm); }
+.linha::after, .cart__total::after, .detail__titlerow::after {
+  content: ""; order: 1; flex: 1 1 16px; min-width: 16px; height: 1em;
+  border-bottom: 2px dotted color-mix(in srgb, var(--color-on-surface-muted) 45%, transparent);
+}
+.linha > :last-child, .cart__total > :last-child, .detail__titlerow > :last-child { order: 2; }
+.detail__titlerow .price { white-space: nowrap; }
+
+/* ---------- Animações (A1 a A3) ----------
+   Tudo dentro de "no-preference": quem pede menos movimento não recebe nada disto.
+   "screen": a impressão do comprovante não é tocada. Só transform e opacity. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* A1: cards entram em sequência curta (o esqueleto, aria-hidden, fica de fora) */
+  .grid:not([aria-hidden]) > li { animation: entrar 280ms var(--ease-surface-enter) backwards; }
+  .grid:not([aria-hidden]) > li:nth-child(2) { animation-delay: 40ms; }
+  .grid:not([aria-hidden]) > li:nth-child(3) { animation-delay: 80ms; }
+  .grid:not([aria-hidden]) > li:nth-child(4) { animation-delay: 120ms; }
+  .grid:not([aria-hidden]) > li:nth-child(5) { animation-delay: 160ms; }
+  .grid:not([aria-hidden]) > li:nth-child(n + 6) { animation-delay: 200ms; }
+
+  /* A2: carrinho reage ao adicionar */
+  .pulso { display: inline-block; animation: pulso 320ms var(--ease-surface-enter); }
+  .cartbar { animation: slide-up var(--duration-surface-enter) var(--ease-surface-enter); }
+
+  /* A3: troca de etapa e confirmação */
+  .page--checkout > * { animation: entrar var(--duration-surface-enter) var(--ease-surface-enter) backwards; }
+  .confirmacao:not(.confirmacao--cancelado) .confirmacao__icone { animation: surgir 420ms cubic-bezier(0.3, 1.4, 0.5, 1) 80ms backwards; }
+  .page--pedido > .comprovante { animation: entrar var(--duration-surface-enter) var(--ease-surface-enter) 120ms backwards; }
+}
+@keyframes entrar { from { opacity: 0; transform: translateY(10px); } }
+@keyframes pulso { 40% { transform: scale(1.18); } }
+@keyframes surgir { from { opacity: 0; transform: scale(0.5); } }
 
 /* ---------- Impressão: só o comprovante, em preto e branco ---------- */
 @media print {

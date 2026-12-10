@@ -29,7 +29,8 @@ export function Header() {
             aria-label={`Abrir carrinho com ${totalItens} ${totalItens === 1 ? 'item' : 'itens'}`}
           >
             <Icon name="shopping_bag" className="text-primary" />
-            <span className="tabular">{totalItens}</span>
+            {/* key: ao mudar o número o span é recriado, e a animação "pulso" roda de novo */}
+            <span key={totalItens} className={`tabular ${totalItens > 0 ? 'pulso' : ''}`}>{totalItens}</span>
           </Link>
         </div>
       </div>

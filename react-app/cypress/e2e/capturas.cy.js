@@ -4,6 +4,7 @@ const TELAS = { celular: [390, 844], desktop: [1280, 720] };
 const foto = (nome) => {
   cy.get('.toast', { timeout: 8000 }).should('not.exist'); // espera os avisos sumirem
   cy.document().its('fonts.status').should('eq', 'loaded');
+  cy.wait(600); // espera as animações de entrada terminarem antes da foto
   cy.screenshot(nome, { capture: 'viewport', overwrite: true });
 };
 

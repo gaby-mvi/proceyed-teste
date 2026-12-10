@@ -56,6 +56,7 @@ function avisar(mensagem, tipo = 'sucesso') {
 }
 
 // ---------- Cardápio ----------
+let jaAnimou = false; // a entrada dos cards roda uma vez só
 function renderCategorias() {
   refs.categorias.replaceChildren(
     ...(estado.status === 'success' ? criarChips(extrairCategorias(estado.produtos), estado.categoria, escolherCategoria) : []),
@@ -95,7 +96,8 @@ function renderResultado() {
               acao: el('button', { type: 'button', classe: 'btn btn--outline', onClick: limparFiltros }, 'Limpar filtros'),
             }),
           ]
-        : criarGrade(visiveis, adicionar);
+        : criarGrade(visiveis, adicionar, !jaAnimou);
+    jaAnimou = true;
   }
 
   refs.resultado.setAttribute('aria-busy', String(status === 'loading'));
@@ -173,9 +175,20 @@ function limpar() {
   avisar('Carrinho esvaziado.', 'info');
 }
 
+/** Reinicia a animação: tira a classe, força o recálculo e coloca de novo. */
+function pulsar(...nos) {
+  nos.forEach((no) => {
+    no.classList.remove('pulso');
+    void no.offsetWidth;
+    no.classList.add('pulso');
+  });
+}
+
 function renderContadores() {
   const { totalItens, total } = calcularTotais(estado.itens);
+  const mudou = refs.contador.textContent !== String(totalItens);
   refs.contador.textContent = String(totalItens);
+  if (mudou && totalItens > 0) pulsar(refs.contador, refs.barraResumo);
   refs.abrirCarrinho.setAttribute('aria-label', `Abrir carrinho com ${plural(totalItens, 'item', 'itens')}`);
   refs.barra.hidden = totalItens === 0;
   refs.pagina.classList.toggle('page--com-barra', totalItens > 0);
